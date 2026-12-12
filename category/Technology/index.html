@@ -2,32 +2,52 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f76d24">
 
-
-<script>(function(){try{var m="auto";var k="weibo-theme";var s=null;try{s=localStorage.getItem(k);}catch(e){}var v="light";if(m==="dark")v="dark";else if(m==="light")v="light";else if(m==="user"){v=(s==="dark"||s==="light")?s:"light";}else{if(s==="dark"||s==="light"){v=s;}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){v="dark";}}if(v==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
-
 <meta name="generator" content="Gridea Pro 1.4.0">
-<title>分类 技术 - Gzh&#39;s blog</title>
+<title>分类： · Gzh&#39;s blog</title>
+<meta name="description" content="Welcome to Gzh&#39;s blog">
 
-
-<link rel="shortcut icon" href="/media/images/favicon.ico">
-
-
-<meta name="description" content="分类 技术 下共有 1 篇文章 - Gzh&#39;s blog">
-<meta name="generator" content="Gridea Pro">
-<meta property="og:site_name" content="Gzh&#39;s blog">
 <meta property="og:type" content="website">
-<meta property="og:title" content="分类 技术 - Gzh&#39;s blog">
+<meta property="og:title" content="Gzh&#39;s blog">
 <meta property="og:description" content="Welcome to Gzh&#39;s blog">
+<meta property="og:site_name" content="Gzh&#39;s blog">
+<meta property="og:url" content="https://gzh-s.github.io/">
+<meta property="og:image" content="/images/avatar.png">
 
+<link rel="alternate" type="application/atom+xml" title="Gzh&#39;s blog · RSS" href="/atom.xml">
+<link rel="icon" type="image/png" href="/images/avatar.png">
 
-<link rel="alternate" type="application/atom+xml" title="Gzh&#39;s blog - Atom" href="/atom.xml">
+<link rel="stylesheet" href="/styles/bootstrap.min.css">
+<link rel="stylesheet" href="/styles/bootstrap-icons.css">
 <link rel="stylesheet" href="/styles/main.css">
 
+<style>
+:root {
+  --primary: #f76d24;
+  --accent: #ffc008;
+}
+</style>
 
+
+
+
+
+
+<script>
+(function(){
+  var saved = localStorage.getItem('isDarkMode');
+  var def = "auto";
+  var dark = false;
+  if (saved === '1') { dark = true; }
+  else if (saved === '0') { dark = false; }
+  else if (def === 'dark') { dark = true; }
+  else if (def === 'light') { dark = false; }
+  else { var h = new Date().getHours(); dark = (h < 6 || h >= 18); }
+  if (dark) document.documentElement.classList.add('dark');
+})();
+</script>
 
 
 
@@ -46,280 +66,460 @@
 <meta name="twitter:description" content="谁不会点技术呢？。Gzh's blog「技术」分类下的 1 篇文章：《Ollama Windows 使用教程》 — 引入 AI 都要联网使用吗？肯定不是啊。 介绍 Ollama 是一款可以离线使用 AI 的软件。它把 AI 所需的知识库存…">
 <meta name="twitter:image" content="https://gzh-s.github.io/images/avatar.png">
 </head>
-<body class="home blog">
 
+<body class="page-category">
 
-<div id="mobilebar">
-<span class="brand"><a href="https://gzh-s.github.io/" style="color:inherit">Gzh&#39;s blog</a></span>
-<div class="actions">
-<button type="button" data-search-open aria-label="搜索">🔍</button>
-<button type="button" data-theme-toggle aria-label="切换深浅">☾</button>
-</div>
-</div>
+<header class="header sticky-top">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg align-items-center">
 
-<div id="wrapper" class="theme">
+      
+      <button class="navbar-toggler d-lg-none" type="button"
+              data-bs-toggle="offcanvas" data-bs-target="#mobileNav"
+              aria-controls="mobileNav" aria-label="打开菜单">
+        <i class="bi bi-list"></i>
+      </button>
 
+      
+      <a class="navbar-brand brand d-flex align-items-center" href="/">
+        
+          <img src="/images/avatar.png" alt="Gzh&#39;s blog" class="brand-logo">
+        
+        <span class="brand-text">
+          <b>Gzh&#39;s blog</b>
+          
+        </span>
+      </a>
 
-<header id="header" class="site-header">
-<section class="topbar">
-<div class="inner top-width clearfix">
-<nav class="nav pull-left">
-<ul id="menu-1" class="nav-menu top-menu icon">
-<li><a href="https://gzh-s.github.io/">首页</a></li>
+      
+      <ul class="navbar-nav header-menu-ul d-none d-lg-flex ms-auto align-items-center">
+        <li class="nav-item">
+          <a class="nav-link" href="/"><i class="bi bi-house-door"></i> 首页</a>
+        </li>
+        
+          <li class="nav-item">
+            <a class="nav-link" href="/">首页</a>
+          </li>
+        
+          <li class="nav-item">
+            <a class="nav-link" href="/post">博客</a>
+          </li>
+        
+          <li class="nav-item">
+            <a class="nav-link" href="/memos">闪念</a>
+          </li>
+        
+          <li class="nav-item">
+            <a class="nav-link" href="/archives">归档</a>
+          </li>
+        
+          <li class="nav-item">
+            <a class="nav-link" href="/tags">标签</a>
+          </li>
+        
+          <li class="nav-item">
+            <a class="nav-link" href="/links">友链</a>
+          </li>
+        
+          <li class="nav-item">
+            <a class="nav-link" href="/post/about">关于</a>
+          </li>
+        
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-tags"></i> 标签
+          </a>
+          <ul class="dropdown-menu sub-menu">
+            <li><a class="dropdown-item" href="/tags/">所有标签</a></li>
+            
+              <li><a class="dropdown-item" href="/tag/technology/">技术 <span class="text-muted">(2)</span></a></li>
+            
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-collection"></i> 更多
+          </a>
+          <ul class="dropdown-menu sub-menu">
+            <li><a class="dropdown-item" href="/archives/">归档</a></li>
+            <li><a class="dropdown-item" href="/categories/">分类</a></li>
+            <li><a class="dropdown-item" href="/memos/">闪念</a></li>
+            <li><a class="dropdown-item" href="/links/">友链</a></li>
+            <li><a class="dropdown-item" href="/about/">关于</a></li>
+          </ul>
+        </li>
 
-<li><a href="/">首页</a></li>
+        
+        <li class="nav-item">
+          <button class="nav-icon-btn theme-switch" type="button" aria-label="切换主题" title="切换主题">
+            <i class="bi bi-circle-half"></i>
+          </button>
+        </li>
 
-<li><a href="/post">博客</a></li>
+        
+        
+        <li class="nav-item">
+          <button class="nav-icon-btn" type="button"
+                  data-bs-toggle="offcanvas" data-bs-target="#searchPanel"
+                  aria-controls="searchPanel" aria-label="搜索" title="搜索 (Ctrl+K)">
+            <i class="bi bi-search"></i>
+          </button>
+        </li>
+        
+      </ul>
 
-<li><a href="/memos">闪念</a></li>
+      
+      <div class="d-flex align-items-center d-lg-none ms-auto mobile-actions">
+        <button class="nav-icon-btn theme-switch" type="button" aria-label="切换主题">
+          <i class="bi bi-circle-half"></i>
+        </button>
+        
+        <button class="nav-icon-btn" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#searchPanel"
+                aria-controls="searchPanel" aria-label="搜索">
+          <i class="bi bi-search"></i>
+        </button>
+        
+      </div>
 
-<li><a href="/archives">归档</a></li>
-
-<li><a href="/tags">标签</a></li>
-
-<li><a href="/links">友链</a></li>
-
-<li><a href="/post/about">关于</a></li>
-
-</ul>
-</nav>
-<div class="meta pull-right">
-<form id="search" method="get" class="searchform" action="https://gzh-s.github.io/" role="search">
-<input type="text" id="s" name="s" class="textinput" placeholder="搜索文章..." aria-label="搜索">
-<span class="icon search-icon">🔍</span>
-</form>
-
-<span id="themetoggle-top" data-theme-toggle role="button" aria-label="切换深浅模式" title="切换深浅模式"></span>
-
-</div>
-</div>
-</section>
+    </nav>
+  </div>
 </header>
 
 
-
-
-
-
-<section id="contents" class="width">
-
-
-<aside id="aside" class="left">
-<div class="inner">
-
-
-<ul class="sns web-info" id="widget-stats-bar">
-<li class="frinum"><a href="https://gzh-s.github.io/archives/"><b data-stat="posts">…</b><span>文章</span></a></li>
-<li class="vitnum"><a href="https://gzh-s.github.io/categories/"><b data-stat="categories">…</b><span>分类</span></a></li>
-<li class="ptnum"><a href="https://gzh-s.github.io/tags/"><b data-stat="tags">…</b><span>标签</span></a></li>
-</ul>
-
-
-
-<div class="sns master-info">
-<div class="person-info">
-<p class="verify clearfix">
-<span class="weibo_renz" title="认证：博主"></span>
-<a class="master_lev" href="javascript:void(0);" title="当前等级">
-<span>LV.16</span>
-</a>
-</p>
-<p class="info">认证：博主</p>
-</div>
-<ul class="m_info-items">
-<li class="item"><i>📍</i><span>居住地：中国 · 山东 · 烟台</span></li>
-<li class="item"><i>🎂</i><span>生日：2012-02</span></li>
-<li class="item"><i>😊</i><span>简介：一只 OIer。 </span></li>
-<li class="item last"><i>🔗</i><a href="https://gzh-s.github.io/" target="_blank" rel="noopener" style="color:var(--wb-link-hover)">https://gzh-s.github.io</a></li>
-</ul>
-<div class="readmore"><a href="https://gzh-s.github.io/about/">查看更多 ></a></div>
-</div>
-
-
-
-<div class="widget">
-<h3 class="widget-title"><i>🏷</i>热门标签</h3>
-<div class="textwidget">
-
-
-<a href="/tag/technology/" style="display:inline-block;margin:3px;padding:2px 10px;background:var(--wb-card-bg-soft);color:var(--wb-fg);border-radius:3px;font-size:12px;">技术</a>
-
-
-</div>
+<div class="offcanvas offcanvas-start mobile-nav-panel" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="mobileNavLabel">Gzh&#39;s blog</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="关闭"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="mobile-menu-list">
+      <li><a href="/"><i class="bi bi-house-door"></i> 首页</a></li>
+      
+        <li><a href="/"><i class="bi bi-link-45deg"></i> 首页</a></li>
+      
+        <li><a href="/post"><i class="bi bi-link-45deg"></i> 博客</a></li>
+      
+        <li><a href="/memos"><i class="bi bi-link-45deg"></i> 闪念</a></li>
+      
+        <li><a href="/archives"><i class="bi bi-link-45deg"></i> 归档</a></li>
+      
+        <li><a href="/tags"><i class="bi bi-link-45deg"></i> 标签</a></li>
+      
+        <li><a href="/links"><i class="bi bi-link-45deg"></i> 友链</a></li>
+      
+        <li><a href="/post/about"><i class="bi bi-link-45deg"></i> 关于</a></li>
+      
+      <li><a href="/archives/"><i class="bi bi-archive"></i> 归档</a></li>
+      <li><a href="/categories/"><i class="bi bi-collection"></i> 分类</a></li>
+      <li><a href="/tags/"><i class="bi bi-tags"></i> 标签</a></li>
+      <li><a href="/memos/"><i class="bi bi-lightning"></i> 闪念</a></li>
+      <li><a href="/links/"><i class="bi bi-bookmark-star"></i> 友链</a></li>
+      <li><a href="/about/"><i class="bi bi-person-circle"></i> 关于</a></li>
+    </ul>
+    
+      <div class="mobile-tags">
+        <h6 class="mobile-tags-title">热门标签</h6>
+        <div class="mobile-tags-list">
+          
+            <a href="/tag/technology/" class="mobile-tag">技术</a>
+          
+        </div>
+      </div>
+    
+  </div>
 </div>
 
 
 
-<div class="widget">
-<h3 class="widget-title"><i>💬</i>他们抢着跟我说这些</h3>
-<div class="textwidget">
-<ul class="items hot-comment" id="widget-recent-comments">
-<li class="item" style="color:var(--wb-fg-mute);font-size:13px;">评论数据由全局评论组件加载…</li>
-</ul>
-</div>
-</div>
-
-
-
-<div class="widget">
-<h3 class="widget-title"><i>😄</i>左邻右舍</h3>
-<ul class="items hot-comment">
-
-
-<li class="item">
-<div class="image">
-<a href="https://cppoj.xjstech.cn" target="_blank" rel="noopener">
-<img src="https://cdn.luogu.com.cn/upload/image_hosting/bkw1nict.webp" alt="YJOJ">
-</a>
-</div>
-<div class="info">
-<a href="https://cppoj.xjstech.cn" target="_blank" rel="noopener"><h4 class="title nowrap">YJOJ</h4></a>
-<div class="meta nowrap">
-<a class="hot-comment-link" href="https://cppoj.xjstech.cn" target="_blank" rel="noopener">
-<p>https://cppoj.xjstech.cn</p>
-</a>
-</div>
-</div>
-</li>
-
-
-</ul>
+<div class="offcanvas offcanvas-top search-panel" tabindex="-1" id="searchPanel" aria-labelledby="searchPanelLabel">
+  <div class="offcanvas-header search-panel-header">
+    <div class="container">
+      <div class="search-input-wrap">
+        <i class="bi bi-search search-input-icon"></i>
+        <input type="search" id="searchInput" class="search-input"
+               placeholder="搜索文章 / 标签 / 闪念…" autocomplete="off"
+               aria-label="搜索关键词">
+        <kbd class="search-input-kbd">ESC</kbd>
+        <button type="button" class="btn-close search-input-close"
+                data-bs-dismiss="offcanvas" aria-label="关闭"></button>
+      </div>
+    </div>
+  </div>
+  <div class="offcanvas-body search-panel-body">
+    <div class="container">
+      <div id="searchResults" class="search-results" aria-live="polite">
+        <div class="search-empty">
+          <i class="bi bi-search search-empty-icon"></i>
+          <p>输入关键词开始搜索</p>
+          <p class="search-empty-hint">支持文章标题、摘要、标签、闪念内容</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 
-</div>
-</aside>
+<main class="main">
+  
+<div class="container">
+  <header class="cat_info_top">
+    <h1 class="cat_info_top_title">
+      <i class="bi bi-folder2-open"></i>
+      
+    </h1>
+    <p class="cat_info_top_desc">
+      共 <strong>1</strong> 篇文章
+    </p>
+  </header>
 
-<div id="loop" class="right">
+  <section class="index-area">
+    <div class="row g-3">
+      <div class="col-lg-9">
+        <div class="post-list">
+          
+            
+              
+<article class="post-card post_def">
+  <a href="/post/ollama-windows-shi-yong-jiao-chen/" class="post-card-thumb">
+    
+      <img src="/media/images/default-cover.svg" alt="Ollama Windows 使用教程" class="post-card-thumb-default" loading="lazy">
+    
+    
+  </a>
 
+  <div class="post-card-body post_def_title">
+    <h2 class="post-card-title">
+      <a href="/post/ollama-windows-shi-yong-jiao-chen/">Ollama Windows 使用教程</a>
+    </h2>
 
-
-<aside id="aside" class="center">
-<div class="nowrap">
-<a href="https://gzh-s.github.io/">Home</a> &raquo;
-<a href="/categories/">分类</a> &raquo;
-技术
-</div>
-</aside>
-
-
-
-<main id="main" class="width-half index" role="main">
-<div class="taxonomy-page">
-<h1 class="taxonomy-title">分类：<em>技术</em></h1>
-<p class="taxonomy-summary">该分类下共有 1 篇文章</p>
-</div>
-
-<div id="primary" class="list">
-
-
-
-<article class="post">
-<div class="entry-header pull-left">
-<img src="https://cdn.luogu.com.cn/upload/image_hosting/8xa7rxxx.png" class="topic-thumb bg" alt="头像">
-</div>
-<div class="entry-content">
-<div class="meta">
-<div class="author">
-<span class="author-name">Nexus</span>
-<span class="is-author icon" aria-label="博主"></span>
-</div>
-<time class="author-time" datetime="2026-12-12">2026-12-12</time>
-<span class="author-time">来自
-<a href="https://gzh-s.github.io/">Gzh&#39;s blog</a>
-</span>
-</div>
-<h2 class="title">
-<a href="/post/ollama-windows-shi-yong-jiao-chen/">Ollama Windows 使用教程</a>
-</h2>
-<div class="summary">
-<a href="/post/ollama-windows-shi-yong-jiao-chen/">
-引入
+    <p class="post-card-excerpt">引入
 AI 都要联网使用吗？肯定不是啊。
 介绍
 Ollama 是一款可以离线使用 AI 的软件。它把 AI 所需的知识库存放到你的电脑上，从而用你电脑的 CPU 进行推理，摆脱网络限制。
 安装步骤
 安装 Ollama
 
-进入 Ollama 官网，选择对应电脑的系统进行安装，...
+进入 Olla...</p>
 
-</a>
-</div>
-<footer class="entry-footer">
-<ul class="items state">
-<li class="item count-comment"><span class="icon"></span>评论</li>
-<li class="item count-view"><span class="icon"></span>阅读</li>
-
-<li class="item count-like"><a href="/category/Technology/">技术</a></li>
-
-
-<li class="item count-image">Tags: <a href="/tag/technology/">技术</a></li>
-
-</ul>
-</footer>
-</div>
+    <div class="post-card-meta">
+      <span class="post-meta-item"><i class="bi bi-calendar3"></i> 2026-12-12T14:15:30+08:00</span>
+      <span class="post-meta-item"><i class="bi bi-clock"></i> 约 5 min read 分钟</span>
+      
+        <span class="post-meta-tags d-none d-md-inline">
+          <i class="bi bi-tags"></i>
+          
+            <a href="/tag/technology/" class="post-meta-tag">技术</a>
+          
+        </span>
+      
+    </div>
+  </div>
 </article>
 
+            
+          
+        </div>
+      </div>
 
+      
+        
+<aside class="sidebar col-lg-3">
 
+  
+  
+  <div class="widget widget-author author_show_box">
+    
+      <a href="/about/" class="widget-author-avatar">
+        <img src="/images/avatar.png" alt="Gzh&#39;s blog">
+      </a>
+    
+    <h3 class="widget-author-name">
+      <a href="/about/">Gzh&#39;s blog</a>
+    </h3>
+    
+      <p class="widget-author-bio">Welcome to Gzh&#39;s blog</p>
+    
+    <div class="widget-author-stats">
+      <div class="widget-author-stat">
+        <strong>1</strong>
+        <small>文章</small>
+      </div>
+      <div class="widget-author-stat">
+        <strong>1</strong>
+        <small>标签</small>
+      </div>
+    </div>
+    <div class="widget-author-social">
+      
+      
+      
+      
+      <a href="/atom.xml" target="_blank" rel="noopener" aria-label="RSS" title="RSS"><i class="bi bi-rss"></i></a>
+    </div>
+  </div>
+  
 
+  
+  
+  <div class="widget widget-recent">
+    <h3 class="widget-title"><i class="bi bi-clock-history"></i> 最新文章</h3>
+    <ul class="widget-recent-list">
+      
+        <li class="widget-recent-item">
+          <a href="/post/ollama-windows-shi-yong-jiao-chen/" class="widget-recent-title">Ollama Windows 使用教程</a>
+          <time class="widget-recent-date">2026-12-12T14:15:30+08:00</time>
+        </li>
+      
+    </ul>
+  </div>
+  
+
+  
+  
+  <div class="widget widget-categories">
+    <h3 class="widget-title"><i class="bi bi-collection"></i> 分类导航</h3>
+    <ul class="widget-categories-list">
+      
+        <li class="widget-categories-item">
+          <a href="/tag/technology/">
+            <span class="widget-categories-name">技术</span>
+            <span class="widget-categories-count">2</span>
+          </a>
+        </li>
+      
+    </ul>
+    <a href="/categories/" class="widget-more">查看全部 <i class="bi bi-arrow-right"></i></a>
+  </div>
+  
+
+  
+  
+  <div class="widget widget-tags">
+    <h3 class="widget-title"><i class="bi bi-tags"></i> 标签云</h3>
+    <div class="widget-tags-cloud">
+      
+        <a href="/tag/technology/" class="widget-tag" title="技术 · 2 篇">技术</a>
+      
+    </div>
+  </div>
+  
+
+</aside>
+
+      
+    </div>
+  </section>
 </div>
-
-
 
 </main>
 
-</div>
 
+<section class="links mobile_none">
+  <div class="container">
+    <div class="links-inner">
+      <span class="links-label"><i class="bi bi-bookmark-star"></i> 友情链接</span>
+      <div class="links-list">
+        
+          <a href="" target="_blank" rel="noopener noreferrer" title=""></a>
+        
+      </div>
+    </div>
+  </div>
 </section>
 
 
-<div id="footer" class="site-footer">
-<div class="inner textcenter">
-<div class="copyright">
-<span>Copyright &copy; 2026 <a href="https://gzh-s.github.io/">Gzh&#39;s blog</a>.</span>
-</div>
+<footer class="footer">
+  <div class="footbox">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-col footer-info">
+          
+            <img src="/images/avatar.png" alt="Gzh&#39;s blog" class="footer-logo">
+          
+          <div class="footer-meta">
+            <h5>Gzh&#39;s blog</h5>
+            <p>Welcome to Gzh&#39;s blog</p>
+          </div>
+        </div>
 
-</div>
-</div>
+        <div class="footer-col footer-nav">
+          <h6>导航</h6>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/archives/">归档</a></li>
+            <li><a href="/categories/">分类</a></li>
+            <li><a href="/tags/">标签</a></li>
+            <li><a href="/memos/">闪念</a></li>
+            <li><a href="/links/">友链</a></li>
+            <li><a href="/about/">关于</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-social">
+          <h6>关注</h6>
+          <div class="social-icons">
+            
+            
+            
+            
+            <a href="/atom.xml" target="_blank" rel="noopener" aria-label="RSS" title="RSS"><i class="bi bi-rss"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        
+        
+        <span class="footer-credit">
+          Theme <a href="https://github.com/Gridea-Pro/gridea-pro-themes" target="_blank" rel="noopener">memos</a>
+          on <a href="https://github.com/Gridea-Pro/gridea-pro" target="_blank" rel="noopener">Gridea Pro</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
 
 
-</div>
 
+<script id="search-index-data" type="application/json">
+[
 
+  {
+    "title": "Ollama Windows 使用教程",
+    "link": "/post/ollama-windows-shi-yong-jiao-chen/",
+    "date": "2026-12-12T14:15:30+08:00",
+    "excerpt": "引入\nAI 都要联网使用吗？肯定不是啊。\n介绍\nOllama 是一款可以离线使用 AI 的软件。它把 AI 所需的知识库存放到你的电脑上，从而用你电脑的 CPU 进行推理，摆脱网络限制。\n安装步骤\n安装 Ollama\n\n进入 Ollama 官网，选择对应电脑的系统进行安装，本文章仅讲述 Ollama Window...",
+    "tags": ["技术"],
+    "isMemo": false
+  }
 
-<div class="gotop" aria-label="返回顶部" title="返回顶部"></div>
-
-
-
-<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="站内搜索">
-<div class="search-modal__panel">
-<div class="search-modal__head">
-<input type="search" placeholder="搜索文章..." autocomplete="off" spellcheck="false" aria-label="搜索关键字">
-<button type="button" class="search-modal__close" aria-label="关闭">&times;</button>
-</div>
-<div class="search-modal__results">
-<div class="empty">输入关键字开始搜索（也支持 / 或 Ctrl+K 快捷键打开）</div>
-</div>
-</div>
-</div>
-
-
-
-
-
-
-<script>
-window.__WEIBO_CFG__ = {
-  themeMode: "auto",
-  siteUrl: "https://gzh-s.github.io"
-};
+]
 </script>
-<script src="/scripts/main.js" defer></script>
+<script>
+(function(){
+  try {
+    var el = document.getElementById('search-index-data');
+    window.__searchIndex = el ? JSON.parse(el.textContent) : [];
+  } catch (e) {
+    console.warn('search-index parse failed:', e);
+    window.__searchIndex = [];
+  }
+})();
+</script>
+
+
+<a href="#" class="scrollToTopBtn" aria-label="回到顶部" title="回到顶部">
+  <i class="bi bi-arrow-up"></i>
+</a>
+
+<script src="/scripts/jquery.min.js"></script>
+<script src="/scripts/bootstrap.bundle.min.js"></script>
+<script src="/scripts/main.js"></script>
 
 
 
 
-<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: weibo v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+<script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: memos v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 </html>
