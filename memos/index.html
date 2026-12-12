@@ -52,11 +52,11 @@
   
 <meta name="description" content="Gzh&#39;s blog 的闪念与随想">
 
-<meta name="description" content="Gzh's blog的闪念：随手记下的短想法。">
+<meta name="description" content="Gzh's blog的闪念：1 条随手记下的短想法，最近一条写于 2026-12-12：「搭个博客玩玩吧」">
 <link rel="canonical" href="https://gzh-s.github.io/memos/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Gzh's blog","url":"https://gzh-s.github.io","description":"Welcome to Gzh's blog","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":"https://gzh-s.github.io/search?q={search_term_string}"}}</script>
 <meta property="og:title" content="Gzh's blog">
-<meta property="og:description" content="Gzh's blog的闪念：随手记下的短想法。">
+<meta property="og:description" content="Gzh's blog的闪念：1 条随手记下的短想法，最近一条写于 2026-12-12：「搭个博客玩玩吧」">
 <meta property="og:url" content="https://gzh-s.github.io/memos/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gzh's blog">
@@ -64,7 +64,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://gzh-s.github.io/memos/">
 <meta name="twitter:title" content="Gzh's blog">
-<meta name="twitter:description" content="Gzh's blog的闪念：随手记下的短想法。">
+<meta name="twitter:description" content="Gzh's blog的闪念：1 条随手记下的短想法，最近一条写于 2026-12-12：「搭个博客玩玩吧」">
 <meta name="twitter:image" content="https://gzh-s.github.io/images/avatar.png">
 </head>
 <body data-typewriter="True">
@@ -267,10 +267,48 @@
   <div class="msg__head">
     <img class="msg__avatar" src="/images/avatar.png" alt="Gzh&#39;s blog">
     
-    <p class="msg__intro">脑子暂时一片清净，还没有闪念。</p>
+    <p class="msg__intro" data-reply="抓住了一些，像把萤火虫装进玻璃瓶——{count} 个还亮着。
+都在这儿了，{count} 条碎碎念，未经打磨，恰好真实。" data-scene="replyMemos" data-count="1">抓住了一些，像把萤火虫装进玻璃瓶——1 个还亮着。</p>
     
   </div>
   <div class="msg__body">
+
+    
+
+    
+    <div class="heatmap-wrap">
+      <div class="heatmap-months" id="heatmap-months" aria-hidden="true"></div>
+      <div class="heatmap-grid" id="heatmap-grid"></div>
+      <div class="heatmap-footer">
+        <span id="heatmap-total"></span>
+        <span class="heatmap-legend">
+          <span>少</span>
+          <span class="heatmap-legend-cell" data-level="0"></span>
+          <span class="heatmap-legend-cell" data-level="1"></span>
+          <span class="heatmap-legend-cell" data-level="2"></span>
+          <span class="heatmap-legend-cell" data-level="3"></span>
+          <span class="heatmap-legend-cell" data-level="4"></span>
+          <span>多</span>
+        </span>
+      </div>
+    </div>
+    
+
+    <div class="memo-flow">
+      
+      <article class="memo-card" data-created="2026-12-12">
+        <div class="memo-card__spark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+        </div>
+        <div class="memo-card__content article-content"><p>搭个博客玩玩吧</p>
+</div>
+        <footer class="memo-card__foot">
+          <time class="memo-card__time">2026-12-12</time>
+          
+        </footer>
+      </article>
+      
+    </div>
 
     
   </div>
@@ -319,6 +357,92 @@
   <script src="/scripts/search.js" defer></script>
   
   
+
+<script>
+  // 闪念热力图：CSS Grid 自适应宽度版（无需横向滚动）
+  // 周数按容器实际宽度计算（窄屏显示最近 N 周），轨道用 minmax(0,1fr)
+  // ——1fr 的最小轨道宽是 auto，月份标签会把轨道撑开导致整页横向溢出
+  (function () {
+    var items = document.querySelectorAll('.memo-card');
+    if (!items.length) return;
+
+    var counts = {};
+    items.forEach(function (item) {
+      var d = item.getAttribute('data-created');
+      if (d) {
+        var key = d.substring(0, 10);
+        counts[key] = (counts[key] || 0) + 1;
+      }
+    });
+
+    var grid = document.getElementById('heatmap-grid');
+    var monthsRow = document.getElementById('heatmap-months');
+    var MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+    var GAP = 3;
+    var CELL_MIN = 7; // 格子最小可读宽度 px
+
+    function render() {
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      // 容器能放下几周就显示最近几周，上限一年
+      var avail = grid.clientWidth || 0;
+      var fitWeeks = Math.floor((avail + GAP) / (CELL_MIN + GAP));
+      var totalWeeks = Math.max(4, Math.min(53, fitWeeks));
+      var totalDays = (totalWeeks - 1) * 7 + today.getDay() + 1;
+      var startDate = new Date(today);
+      startDate.setDate(startDate.getDate() - totalDays + 1);
+      startDate.setDate(startDate.getDate() - startDate.getDay());
+
+      grid.style.gridTemplateColumns = 'repeat(' + totalWeeks + ', minmax(0, 1fr))';
+      monthsRow.style.gridTemplateColumns = 'repeat(' + totalWeeks + ', minmax(0, 1fr))';
+
+      var gridHtml = '';
+      var monthHtml = '';
+      var lastMonth = -1;
+      var visibleCount = 0;
+
+      for (var w = 0; w < totalWeeks; w++) {
+        var colHtml = '';
+        var firstOfWeek = new Date(startDate);
+        firstOfWeek.setDate(firstOfWeek.getDate() + w * 7);
+        if (firstOfWeek <= today && firstOfWeek.getMonth() !== lastMonth) {
+          monthHtml += '<span class="heatmap-month">' + MONTHS[firstOfWeek.getMonth()] + '</span>';
+          lastMonth = firstOfWeek.getMonth();
+        } else {
+          monthHtml += '<span></span>';
+        }
+        for (var d = 0; d < 7; d++) {
+          var cellDate = new Date(startDate);
+          cellDate.setDate(cellDate.getDate() + w * 7 + d);
+          var key = cellDate.getFullYear() + '-' + String(cellDate.getMonth() + 1).padStart(2, '0') + '-' + String(cellDate.getDate()).padStart(2, '0');
+          var count = counts[key] || 0;
+          var level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
+          if (cellDate > today) {
+            colHtml += '<i class="heatmap-cell" data-level="-1"></i>';
+          } else {
+            visibleCount += count;
+            colHtml += '<i class="heatmap-cell" data-level="' + level + '" title="' + key + '：' + count + ' 条闪念"></i>';
+          }
+        }
+        gridHtml += '<span class="heatmap-week">' + colHtml + '</span>';
+      }
+
+      grid.innerHTML = gridHtml;
+      monthsRow.innerHTML = monthHtml;
+      document.getElementById('heatmap-total').textContent =
+        totalWeeks >= 52 ? '过去一年共 ' + visibleCount + ' 条闪念' : '近 ' + totalWeeks + ' 周共 ' + visibleCount + ' 条闪念';
+    }
+
+    render();
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 150);
+    });
+  })();
+</script>
 
 
 <script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: chatgpt v1.2.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
