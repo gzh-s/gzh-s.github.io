@@ -19,6 +19,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://gzh-s.github.io/post/cps-js-di-er-lun-mo-ni-ren-zheng-sai-qian-xuan-chuan/</loc>
+    <lastmod>2026-09-01T21:37:46+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://gzh-s.github.io/post/</loc>
     <lastmod>2026-12-12T21:15:21+08:00</lastmod>
     <changefreq>daily</changefreq>
@@ -56,6 +62,12 @@
   </url>
   <url>
     <loc>https://gzh-s.github.io/category/Technology/</loc>
+    <lastmod>2026-12-12T21:15:21+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://gzh-s.github.io/category/yjoj/</loc>
     <lastmod>2026-12-12T21:15:21+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>

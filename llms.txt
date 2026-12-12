@@ -8,6 +8,12 @@
 
 - [Ollama Windows 使用教程](https://gzh-s.github.io/post/ollama-windows-shi-yong-jiao-chen/): 引入 AI 都要联网使用吗？肯定不是啊。 介绍 Ollama 是一款可以离线使用 AI 的软件。它把 AI 所需的知识库存放到你的电脑上，从而用你电脑的 CPU 进行推理，摆脱网络限制。 安装步骤 安装 Ollama 进入 Ollama 官网，选择对应电脑的系统进行安装，本文章仅讲&hellip;
 
+## YJOJ
+
+YJOJ相关信息
+
+- [CPS-J/S 第二轮模拟认证赛前宣传](https://gzh-s.github.io/post/cps-js-di-er-lun-mo-ni-ren-zheng-sai-qian-xuan-chuan/): YJOJ 为广大用户带来了 CPS-J/S 第二轮模拟认证，希望各位在 CSP-J/S 中取得好成绩！ S 组 比赛时间：2026 年 10 月 06 日 08:30 至 2026 年 10 月 06&hellip;
+
 ## 其他文章
 
 - [关于部分文章/评论延时显示的问题](https://gzh-s.github.io/post/guan-yu-bu-fen-wen-zhangping-lun-yan-shi-xian-shi-de-wen-ti/): 按 Ctrl+F5 强制刷新就好啦！
