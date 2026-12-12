@@ -6,7 +6,7 @@
 
 谁不会点技术呢？
 
-- [Ollama Windows 使用教程](https://gzh-s.github.io/post/ollama-windows-shi-yong-jiao-chen/): 引入 AI 都要联网使用吗？肯定不是啊。 介绍 Ollama 是一款可以离线使用 AI 的软件。它把 AI 所需的知识库存放到你的电脑上，从而用你电脑的 CPU 进行推理，摆脱网络限制。 安装步骤 安装 Ollama 进入 Ollama 官网，选择对应电脑的系统进行安装，本文章仅讲&hellip;
+- [Ollama Windows 使用教程](https://gzh-s.github.io/post/ollama-windows-shi-yong-jiao-chen/): 想离线用 AI？这篇教程手把手教你在 Windows 上安装 Ollama，把大模型搬到本地电脑运行，无需联网。从环境配置、模型下载到按硬件和用途挑选合适模型，还附聊天窗口工具推荐，帮你快速搭建属于自己的本地 AI 助手。
 
 ## YJOJ
 
