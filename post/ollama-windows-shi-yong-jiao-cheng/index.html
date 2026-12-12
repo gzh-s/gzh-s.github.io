@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    
+<meta charset="utf-8" >
+
+<title>Ollama Windows 使用教程 | gzh&#39;s blog</title>
+<meta name="description" content="Nexus">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+<link rel="shortcut icon" href="https://gzh-s.github.io/favicon.ico?v=1797053348578">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
+<link rel="stylesheet" href="https://gzh-s.github.io/styles/main.css">
+
+
+  
+    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css" />
+  
+
+  
+
+
+<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+<script src="https://cdn.bootcss.com/highlight.js/9.12.0/highlight.min.js"></script>
+
+
+
+  </head>
+  <body>
+    <div id="app" class="main">
+      <div class="site-header-container">
+  <div class="site-header">
+    <div class="left">
+      <a href="https://gzh-s.github.io">
+        <img class="avatar" src="https://gzh-s.github.io/images/avatar.png?v=1797053348578" alt="" width="32px" height="32px">
+      </a>
+      <a href="https://gzh-s.github.io">
+        <h1 class="site-title">gzh&#39;s blog</h1>
+      </a>
+    </div>
+    <div class="right">
+      <transition name="fade">
+        <i class="icon" :class="{ 'icon-close-outline': menuVisible, 'icon-menu-outline': !menuVisible }" @click="menuVisible = !menuVisible"></i>
+      </transition>
+    </div>
+  </div>
+</div>
+
+<transition name="fade">
+  <div class="menu-container" style="display: none;" v-show="menuVisible">
+    <div class="menu-list">
+      
+        
+          <a href="/" class="menu purple-link">
+            首页
+          </a>
+        
+      
+        
+          <a href="/archives" class="menu purple-link">
+            归档
+          </a>
+        
+      
+        
+          <a href="/tags" class="menu purple-link">
+            标签
+          </a>
+        
+      
+        
+          <a href="/post/about" class="menu purple-link">
+            关于
+          </a>
+        
+      
+    </div>
+  </div>
+</transition>
+
+
+      <div class="content-container">
+        <div class="post-detail">
+          
+            <div class="feature-container" style="background-image: url('https://gzh-s.github.io/post-images/ollama-windows-shi-yong-jiao-cheng.webp')">
+            </div>
+          
+          <h2 class="post-title">Ollama Windows 使用教程</h2>
+          <div class="post-info post-detail-info">
+            <span><i class="icon-calendar-outline"></i> 2026-12-12</span>
+            
+              <span>
+                <i class="icon-pricetags-outline"></i>
+                
+                  <a href="https://gzh-s.github.io/tag/jSFc90NsQG/">
+                    技术
+                    
+                  </a>
+                
+              </span>
+            
+          </div>
+          <div class="post-content">
+            <h3 id="引入">引入</h3>
+<p>AI 都要联网使用吗？肯定不是啊。</p>
+<h3 id="介绍">介绍</h3>
+<p>Ollama 是一款可以离线使用 AI 的软件。它把 AI 所需的知识库存放到你的电脑上，从而用你电脑的 CPU 进行推理，摆脱网络限制。</p>
+<h3 id="安装步骤">安装步骤</h3>
+<h4 id="安装-ollama">安装 Ollama</h4>
+<ol>
+<li>进入<a href="https://ollama.com/download/windows"> Ollama 官网</a>，选择对应电脑的系统进行安装，本文章仅讲述 Ollama Windows 版本使用方法。</li>
+<li>双击下载好的安装包进行安装。</li>
+<li>安装完成后，打开 PowerShell，输入：</li>
+</ol>
+<pre><code class="language-text">ollama help
+</code></pre>
+<p>若无报错则证明安装正确。</p>
+<h4 id="下载大模型">下载大模型</h4>
+<ol>
+<li>为防止大模型占用大量 C 盘空间，可以在其它盘建一个文件夹用于存储大模型。</li>
+<li>打开系统环境变量，新建一个变量，变量名为 <code>OLLAMA_MODELS</code>，变量值为刚才新建文件夹的路径。</li>
+<li>打开 PowerShell，选择符合自己电脑性能和需求的模型进行下载，本处以 <code>qwen2.5:1.5b</code> 为例。运行如下命令：</li>
+</ol>
+<pre><code class="language-text">ollama pull qwen2.5:1.5b
+</code></pre>
+<p>如果你觉得下载得很慢，可以在系统环境变量中新建变量，变量名为 <code>OLLAMA_MODEL_SERVER</code>，变量值为 <code>https://mirror.ollama.com</code>。</p>
+<ol start="4">
+<li>运行刚才下载好的模型，以 <code>qwen2.5:1.5b</code> 为例：</li>
+</ol>
+<pre><code class="language-text">ollama run qwen2.5:1.5b
+</code></pre>
+<ol start="5">
+<li>若发现出现 <code>&gt;&gt;&gt;</code>，则证明安装正确，就可以开始与 AI 对话了。</li>
+</ol>
+<h3 id="ai-选择推荐">AI 选择推荐</h3>
+<h4 id="一-按硬件配置选择">一、按硬件配置选择</h4>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>模型</th>
+<th>命令</th>
+<th>大小</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>低配</strong>（8GB 内存）</td>
+<td><code>llama3.2:1b</code></td>
+<td><code>ollama pull llama3.2:1b</code></td>
+<td>~0.8GB</td>
+<td>日常问答</td>
+</tr>
+<tr>
+<td><strong>低配</strong>（8GB 内存）</td>
+<td><code>qwen2.5:1.5b</code></td>
+<td><code>ollama pull qwen2.5:1.5b</code></td>
+<td>~1GB</td>
+<td>中文问答</td>
+</tr>
+<tr>
+<td><strong>低配</strong>（8GB 内存）</td>
+<td><code>tinyllama</code></td>
+<td><code>ollama pull tinyllama</code></td>
+<td>~0.6GB</td>
+<td>极低配备用</td>
+</tr>
+<tr>
+<td><strong>中配</strong>（16GB 内存）</td>
+<td><code>llama3.2:3b</code></td>
+<td><code>ollama pull llama3.2:3b</code></td>
+<td>~2GB</td>
+<td>通用问答（英文好）</td>
+</tr>
+<tr>
+<td><strong>中配</strong>（16GB 内存）</td>
+<td><code>qwen2.5:3b</code></td>
+<td><code>ollama pull qwen2.5:3b</code></td>
+<td>~2GB</td>
+<td>中文问答（首选）</td>
+</tr>
+<tr>
+<td><strong>中配</strong>（16GB 内存）</td>
+<td><code>qwen2.5-coder:3b</code></td>
+<td><code>ollama pull qwen2.5-coder:3b</code></td>
+<td>~2GB</td>
+<td>写代码（你已下载）</td>
+</tr>
+<tr>
+<td><strong>中配</strong>（16GB 内存）</td>
+<td><code>phi3.5</code></td>
+<td><code>ollama pull phi3.5</code></td>
+<td>~2.3GB</td>
+<td>逻辑/数学</td>
+</tr>
+<tr>
+<td><strong>高配</strong>（32GB 及以上内存 + 8GB 及以上显存）</td>
+<td><code>qwen2.5:7b</code></td>
+<td><code>ollama pull qwen2.5:7b</code></td>
+<td>~4.7GB</td>
+<td>中文更强</td>
+</tr>
+<tr>
+<td><strong>高配</strong>（32GB 及以上内存 + 8GB 及以上显存）</td>
+<td><code>qwen2.5-coder:7b</code></td>
+<td><code>ollama pull qwen2.5-coder:7b</code></td>
+<td>~4.7GB</td>
+<td>代码跃升</td>
+</tr>
+<tr>
+<td><strong>高配</strong>（32GB 及以上内存 + 8GB 及以上显存）</td>
+<td><code>llama3.1:8b</code></td>
+<td><code>ollama pull llama3.1:8b</code></td>
+<td>~4.7GB</td>
+<td>通用最强</td>
+</tr>
+<tr>
+<td><strong>顶配</strong>（64GB及以上内存）</td>
+<td><code>qwen2.5:32b</code></td>
+<td><code>ollama pull qwen2.5:32b</code></td>
+<td>~18GB</td>
+<td>接近 GPT-4</td>
+</tr>
+<tr>
+<td><strong>顶配</strong>（64GB及以上内存）</td>
+<td><code>deepseek-r1:32b</code></td>
+<td><code>ollama pull deepseek-r1:32b</code></td>
+<td>~18GB</td>
+<td>推理专家</td>
+</tr>
+</tbody>
+</table>
+<p>注：此处内存指运行内存。</p>
+<h4 id="二-按使用诉求选择">二、按使用诉求选择</h4>
+<table>
+<thead>
+<tr>
+<th>诉求</th>
+<th>首选</th>
+<th>备选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日常闲聊/百科</td>
+<td><code>llama3.2:3b</code></td>
+<td><code>qwen2.5:3b</code></td>
+</tr>
+<tr>
+<td>中文对话（最佳）</td>
+<td><code>qwen2.5:3b</code></td>
+<td><code>qwen2.5:7b</code></td>
+</tr>
+<tr>
+<td>写代码/调试</td>
+<td><code>qwen2.5-coder:3b</code></td>
+<td><code>codellama:7b</code></td>
+</tr>
+<tr>
+<td>逻辑/数学</td>
+<td><code>phi3.5</code></td>
+<td><code>deepseek-r1:7b</code></td>
+</tr>
+<tr>
+<td>英文生成</td>
+<td><code>llama3.1:8b</code></td>
+<td><code>llama3.2:3b</code></td>
+</tr>
+<tr>
+<td>极致轻量</td>
+<td><code>tinyllama</code></td>
+<td><code>phi</code></td>
+</tr>
+<tr>
+<td>多模态（看图）</td>
+<td><code>llava:7b</code></td>
+<td><code>llava:13b</code></td>
+</tr>
+<tr>
+<td>长文本/知识密集</td>
+<td><code>mistral:7b</code></td>
+<td><code>qwen2.5:7b</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="下载聊天窗口工具">下载聊天窗口工具</h3>
+<p><strong>本部分可以不配置。</strong></p>
+<p>本人用 python 写的 <a href="https://pan.baidu.com/s/1g3P5BwxZTMG6WiKS8mxNXQ?pwd=vpkb">Ollama 聊天窗口</a>，欢迎下载使用。</p>
+<p>联想应用商店也提供聊天窗口。</p>
+
+          </div>
+        </div>
+
+        
+      </div>
+
+      
+        
+          <div id="gitalk-container"></div>
+        
+
+        
+      
+
+      <div class="site-footer">
+  <div class="slogan">Nexus</div>
+  <div class="social-container">
+    
+      
+        <a href="https://github.com/gzh-s" target="_blank">
+          <i class="fab fa-github"></i>
+        </a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  </div>
+  Powered by <a href="https://cppoj.xjstech.cn" target="_blank">YJOJ</a> | <a class="rss" href="https://gzh-s.github.io/atom.xml" target="_blank">RSS</a>
+</div>
+
+
+    </div>
+    <script type="application/javascript">
+
+hljs.initHighlightingOnLoad()
+
+var app = new Vue({
+  el: '#app',
+  data: {
+    menuVisible: false,
+  },
+})
+
+</script>
+
+
+
+  
+    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
+    <script>
+
+      var gitalk = new Gitalk({
+        clientID: '',
+        clientSecret: '',
+        repo: '',
+        owner: '',
+        admin: [''],
+        id: (location.pathname).substring(0, 49),      // Ensure uniqueness and length less than 50
+        distractionFreeMode: false  // Facebook-like distraction free mode
+      })
+
+      gitalk.render('gitalk-container')
+
+    </script>
+  
+
+  
+
+
+
+
+  </body>
+</html>
